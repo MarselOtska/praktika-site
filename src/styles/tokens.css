@@ -1,24 +1,20 @@
 :root {
-  color-scheme: light dark;
-
-  /* Colour (DESIGN.md section 4) */
-  --paper: #f6f2ea;
-  --paper-2: #ede6d9;
-  --paper-3: #fbf8f2;
-  --ink: #15202b;
-  --ink-2: #4a5561;
-  --rule: #cfc6b6;
-  --teal: #00645b;
-  --teal-ink: #ffffff;
-  --teal-wash: #dcebe5;
-  --amber: #8f4e06;
-  --amber-wash: #f4e4cc;
-  --brick: #a23b2a;
-  --shadow: 0 1px 0 rgb(21 32 43 / 0.04), 0 12px 32px -18px rgb(21 32 43 / 0.28);
-
-  /* Type families */
-  --f-display: 'GFS Didot', 'Didot', 'Bodoni 72', Georgia, serif;
-  --f-text: 'Literata Variable', Georgia, 'Times New Roman', serif;
+  color-scheme: dark;
+  --paper: #151618;
+  --paper-2: #1d1f23;
+  --paper-3: #23262b;
+  --ink: #f5f7fb;
+  --ink-2: #b0b6c1;
+  --rule: #373a40;
+  --teal: #91b6ff;
+  --teal-ink: #0e1626;
+  --teal-wash: #203457;
+  --amber: #ffcb82;
+  --amber-wash: #392e20;
+  --brick: #ff9a89;
+  --shadow: 0 16px 38px -20px #000b;
+  --f-display: var(--f-ui);
+  --f-text: var(--f-ui);
   --f-ui: 'Commissioner Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --f-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
 
@@ -40,22 +36,4 @@
 
   /* Motion */
   --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --paper: #12181e;
-    --paper-2: #1a222a;
-    --paper-3: #1e2730;
-    --ink: #f2ede3;
-    --ink-2: #b9b2a6;
-    --rule: #34404b;
-    --teal: #3fb3a4;
-    --teal-ink: #0c1216;
-    --teal-wash: #173a37;
-    --amber: #e3a457;
-    --amber-wash: #3a2a17;
-    --brick: #e07a66;
-    --shadow: 0 1px 0 rgb(0 0 0 / 0.2), 0 16px 40px -20px rgb(0 0 0 / 0.7);
-  }
 }

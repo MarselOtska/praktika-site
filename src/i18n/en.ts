@@ -28,7 +28,7 @@ const en: Dict = {
     kicker: 'For Greek agencies with bilingual clients',
     titleA: 'From conversation',
     titleB: 'to decisions.',
-    sub: 'Upload the recording of a client meeting. Praktika drafts the decisions, owners and dates, each one tied to the moment it was said. You review, approve and send the follow-up email.',
+    sub: 'Turn Greek and English meetings into clear decisions, owners and deadlines. Review the draft, then send your client the follow-up.',
     ctaPrimary: 'Request a pilot',
     ctaSecondary: 'See how it works',
     note: '4-week pilot · €150 + VAT',

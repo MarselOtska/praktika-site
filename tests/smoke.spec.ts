@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 
 const pages = [
-  { path: '/', lang: 'el', h1: /Από τη συζήτηση/, cta: 'Ζητήστε πιλοτικό' },
-  { path: '/en/', lang: 'en', h1: /From conversation/, cta: 'Request a pilot' },
+  { path: '/el/', lang: 'el', h1: /Από τη συζήτηση/, cta: 'Ζητήστε πιλοτικό' },
+  { path: '/', lang: 'en', h1: /From conversation/, cta: 'Request a pilot' },
 ];
 
 for (const p of pages) {
@@ -50,7 +50,7 @@ for (const p of pages) {
 test('every face renders Greek without fallback', async ({ page }) => {
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
-  const families = ['GFS Didot', 'Literata Variable', 'Commissioner Variable', 'JetBrains Mono Variable'];
+  const families = ['Commissioner Variable', 'JetBrains Mono Variable'];
   const sample = 'ΆΈΉΊΌΎΏ άέήίόύώ ϊΐϋΰ ΑΠΟΦΑΣΗ Ζωή Ψυχή';
   for (const f of families) {
     const ok = await page.evaluate(
@@ -66,9 +66,9 @@ test('every face renders Greek without fallback', async ({ page }) => {
 
 test('language switch links between locales', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: 'EN', exact: true }).click();
-  await expect(page).toHaveURL(/\/en\/$/);
-  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await page.getByRole('link', { name: 'ΕΛ', exact: true }).click();
+  await expect(page).toHaveURL(/\/el\/$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'el');
 });
 
 test('replay respects a mid-sequence change to reduced motion', async ({ page }) => {

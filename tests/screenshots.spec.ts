@@ -7,7 +7,7 @@ const viewports = {
   tablet: { width: 834, height: 1112 },
   mobile: { width: 390, height: 844 },
 } as const;
-const langs = { el: '/', en: '/en/' } as const;
+const langs = { el: '/el/', en: '/' } as const;
 
 async function settle(page: Page) {
   await page.evaluate(() => document.fonts.ready);
@@ -45,7 +45,7 @@ for (const [lang, path] of Object.entries(langs)) {
 test('screenshot desktop-el-dark-full', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
   await page.setViewportSize(viewports.desktop);
-  await page.goto('/');
+  await page.goto('/el/');
   await settle(page);
   await revealAll(page);
   await page.screenshot({ path: `${OUT}/desktop-el-dark-full.png`, fullPage: true });
@@ -54,17 +54,18 @@ test('screenshot desktop-el-dark-full', async ({ page }) => {
 test('screenshot reduced motion hero', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize(viewports.desktop);
-  await page.goto('/');
+  await page.goto('/el/');
   await settle(page);
   await page.screenshot({ path: `${OUT}/desktop-el-reduced-motion.png` });
 });
 
 test('screenshot hero mid-sequence', async ({ page }) => {
   await page.setViewportSize(viewports.desktop);
-  await page.goto('/');
+  await page.goto('/el/');
   await page.evaluate(() => document.fonts.ready);
+  await page.locator('#demo').evaluate(el => el.scrollIntoView());
   await page.locator('[data-hero-demo].s3:not(.s4)').waitFor({ timeout: 4000 });
-  await page.screenshot({ path: `${OUT}/desktop-el-sequence.png`, clip: { x: 640, y: 72, width: 800, height: 620 } });
+  await page.screenshot({ path: `${OUT}/desktop-el-sequence.png`, fullPage: false });
 });
 
 test('og image', async ({ page }) => {

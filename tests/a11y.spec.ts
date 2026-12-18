@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-for (const path of ['/', '/en/']) {
+for (const path of ['/', '/el/']) {
   for (const scheme of ['light', 'dark'] as const) {
     test(`axe: ${path} (${scheme}) has no serious or critical violations`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
