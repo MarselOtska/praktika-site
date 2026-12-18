@@ -1,0 +1,42 @@
+---
+import SectionFrame from './SectionFrame.astro';
+import type { Dict } from '../i18n';
+interface Props { dict: Dict }
+const t = Astro.props.dict.trust;
+---
+<SectionFrame id="trust" num={t.num} label={t.label} title={t.title}>
+  <dl class="trust">
+    {t.items.map((it) => (
+      <div class="trust__item">
+        <dt class="label trust__k">{it.k}</dt>
+        <dd class="trust__v">{it.text}</dd>
+      </div>
+    ))}
+  </dl>
+  <p class="trust__note mono">{t.note}</p>
+</SectionFrame>
+
+<style>
+  .trust {
+    margin: clamp(40px, 5vw, 64px) 0 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(32px, 5vw, 80px);
+  }
+  .trust__item {
+    display: grid;
+    grid-template-columns: 9em 1fr;
+    gap: 16px;
+    padding: 22px 0 26px;
+    border-top: 1px solid var(--rule);
+  }
+  .trust__k { color: var(--teal); padding-top: 0.45em; }
+  .trust__v { font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem); line-height: 1.45; text-wrap: pretty; }
+  .trust__note { margin-top: 28px; font-size: 0.8125rem; color: var(--ink-2); }
+  @media (max-width: 899px) {
+    .trust { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 479px) {
+    .trust__item { grid-template-columns: 1fr; gap: 6px; }
+  }
+</style>

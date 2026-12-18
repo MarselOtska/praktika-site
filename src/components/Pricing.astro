@@ -1,0 +1,64 @@
+---
+import SectionFrame from './SectionFrame.astro';
+import { mailto, type Dict } from '../i18n';
+interface Props { dict: Dict }
+const { dict } = Astro.props;
+const p = dict.pricing;
+---
+<SectionFrame id="pricing" num={p.num} label={p.label} title={p.title}>
+  <div class="plans">
+    {p.plans.map((plan, i) => (
+      <article class:list={['plate', { 'plate--main': plan.primary }]} aria-labelledby={`plan-${i}`}>
+        <header class="plate__head">
+          <h3 class="plate__name" id={`plan-${i}`}>{plan.name}</h3>
+          <span class="label muted">{plan.term}</span>
+        </header>
+        <p class="plate__price">
+          <span class="display plate__amount">{plan.price.replace('€', '').trim()}<span class="plate__cur">€</span></span>
+          <span class="mono plate__per">{plan.per}</span>
+        </p>
+        <ul class="plate__list" role="list">
+          {plan.items.map((it) => <li>{it}</li>)}
+        </ul>
+        <a class:list={['btn', { 'btn--ghost': !plan.primary }]} href={mailto(dict)}>{plan.cta}</a>
+      </article>
+    ))}
+  </div>
+  <p class="plans__vat mono">{p.vat}</p>
+</SectionFrame>
+
+<style>
+  .plans {
+    margin-top: clamp(40px, 5vw, 64px);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gutter);
+    max-width: 960px;
+  }
+  .plate {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: clamp(24px, 3vw, 40px);
+    border: 1px solid var(--rule);
+    background: var(--paper-2);
+  }
+  .plate--main { background: var(--paper-3); border-color: var(--ink); box-shadow: var(--shadow); }
+  .plate__head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--rule); padding-bottom: 14px; }
+  .plate__name { font-size: var(--t-h3); font-weight: 500; line-height: 1.2; }
+  .plate__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+  .plate__amount { font-size: clamp(3.5rem, 2.6rem + 3vw, 5.5rem); line-height: 0.9; }
+  .plate--main .plate__amount { color: var(--teal); }
+  .plate__cur { font-size: 0.55em; margin-left: 0.12em; vertical-align: 0.55em; }
+  :lang(en) .plate__amount { display: inline-flex; flex-direction: row-reverse; }
+  :lang(en) .plate__cur { margin: 0 0.06em 0 0; }
+  .plate__per { font-size: 0.8125rem; color: var(--ink-2); }
+  .plate__list { margin: 0; padding: 0; display: grid; gap: 10px; flex: 1; }
+  .plate__list li { position: relative; padding-left: 22px; font-family: var(--f-ui); font-size: var(--t-ui); }
+  .plate__list li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 12px; height: 1px; background: var(--teal); }
+  .plate .btn { align-self: flex-start; }
+  .plans__vat { margin-top: 20px; font-size: 0.8125rem; color: var(--ink-2); }
+  @media (max-width: 767px) {
+    .plans { grid-template-columns: 1fr; }
+  }
+</style>

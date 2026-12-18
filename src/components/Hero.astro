@@ -1,0 +1,64 @@
+---
+import HeroSheet from './HeroSheet.astro';
+import { mailto, type Dict } from '../i18n';
+interface Props { dict: Dict }
+const { dict } = Astro.props;
+const h = dict.hero;
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap grid hero__grid">
+    <div class="hero__copy">
+      <p class="label hero__kicker">{h.kicker}</p>
+      <h1 id="hero-title" class="display hero__title">
+        <span class="hero__a">{h.titleA}</span>
+        <em class="hero__b">{h.titleB}</em>
+      </h1>
+      <p class="hero__sub">{h.sub}</p>
+      <div class="hero__ctas">
+        <a class="btn" href={mailto(dict)}>{h.ctaPrimary}</a>
+        <a class="btn btn--ghost" href="#how">{h.ctaSecondary}</a>
+      </div>
+      <p class="mono hero__note">{h.note}</p>
+    </div>
+    <div class="hero__demo">
+      <HeroSheet dict={dict} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: clamp(32px, 5.5vh, 64px) clamp(56px, 8vh, 88px);
+  }
+  .hero__grid { row-gap: 48px; align-items: center; }
+  .hero__copy { grid-column: 1 / span 6; }
+  .hero__demo { grid-column: 7 / -1; padding-left: clamp(0px, 2vw, 24px); }
+
+  .hero__kicker { color: var(--ink-2); margin-bottom: 22px; display: flex; align-items: center; gap: 12px; }
+  .hero__kicker::before { content: ''; width: 28px; height: 1px; background: var(--teal); }
+  .hero__title {
+    font-size: clamp(2.75rem, 1rem + 4.9vw, 5rem);
+    line-height: 0.98;
+  }
+  .hero__title:lang(en) { font-size: clamp(2.75rem, 0.6rem + 4.3vw, 4.5rem); }
+  .hero__a, .hero__b { display: block; }
+  .hero__b { color: var(--teal); }
+  .hero__sub {
+    margin-top: 26px;
+    max-width: 34em;
+    font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+  .hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .hero__note { margin-top: 16px; font-size: 0.8125rem; color: var(--ink-2); }
+
+  @media (max-width: 1023px) {
+    .hero__title, .hero__title:lang(en) { font-size: clamp(2.75rem, 0.5rem + 8.4vw, 5.25rem); }
+    .hero__copy, .hero__demo { grid-column: 1 / -1; }
+    .hero__demo { padding-left: 0; max-width: 640px; }
+  }
+  @media (max-width: 479px) {
+    .hero__ctas .btn { flex: 1 1 auto; }
+  }
+</style>

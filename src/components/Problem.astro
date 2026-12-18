@@ -1,0 +1,46 @@
+---
+import SectionFrame from './SectionFrame.astro';
+import type { Dict } from '../i18n';
+interface Props { dict: Dict }
+const p = Astro.props.dict.problem;
+---
+<SectionFrame id="problem" num={p.num} label={p.label} title={p.title}>
+  <div class="problem">
+    <p class="problem__lead">{p.lead} <em>{p.leadEm}</em></p>
+    <ol class="problem__notes" role="list">
+      {p.notes.map((n, i) => <li><span class="mono problem__n">{i + 1}</span><span>{n}</span></li>)}
+    </ol>
+  </div>
+</SectionFrame>
+
+<style>
+  .problem {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+    gap: clamp(32px, 5vw, 72px);
+    margin-top: clamp(32px, 4vw, 56px);
+    align-items: end;
+  }
+  .problem__lead {
+    font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);
+    line-height: 1.28;
+    font-weight: 380;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+  }
+  .problem__lead em { color: var(--teal); }
+  .problem__notes { margin: 0; display: grid; gap: 18px; border-left: 1px solid var(--rule); padding-left: 20px; }
+  .problem__notes li {
+    display: grid;
+    grid-template-columns: 1.5em 1fr;
+    gap: 6px;
+    font-family: var(--f-mono);
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+  .problem__n { color: var(--teal); font-size: 0.6875rem; transform: translateY(-0.35em); }
+  @media (max-width: 899px) {
+    .problem { grid-template-columns: 1fr; }
+  }
+</style>

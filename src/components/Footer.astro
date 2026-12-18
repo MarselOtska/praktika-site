@@ -1,0 +1,44 @@
+---
+import SigmaMark from './SigmaMark.astro';
+import type { Dict } from '../i18n';
+interface Props { dict: Dict }
+const f = Astro.props.dict.footer;
+---
+<footer class="foot">
+  <div class="wrap foot__row">
+    <p class="foot__brand ui"><SigmaMark size={22} /> <span>{f.rights}</span></p>
+    <p class="mono foot__co" lang="el">{f.company}</p>
+    <ul class="foot__links ui" role="list">
+      <li><a href="#privacy">{f.privacy}</a></li>
+      <li><a href="#terms">{f.terms}</a></li>
+      <li class="muted">{f.made}</li>
+    </ul>
+  </div>
+  <div class="foot__mark" aria-hidden="true"><span class="display">Praktika</span></div>
+</footer>
+
+<style>
+  .foot { border-top: 1px solid var(--rule); padding-top: 32px; overflow: hidden; }
+  .foot__row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; }
+  .foot__brand { display: inline-flex; align-items: center; gap: 10px; }
+  .foot__co { font-size: 0.75rem; color: var(--ink-2); }
+  .foot__links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin: 0 0 0 auto; padding: 0; }
+  .foot__links a { color: var(--ink); display: inline-flex; min-height: 44px; align-items: center; }
+  .foot__mark {
+    margin-top: clamp(32px, 5vw, 64px);
+    height: clamp(64px, 15vw, 210px);
+    overflow: hidden;
+    text-align: center;
+  }
+  .foot__mark span {
+    display: block;
+    font-size: clamp(7rem, 26vw, 23rem);
+    line-height: 0.74;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  @media (max-width: 767px) {
+    .foot__links { margin-left: 0; }
+  }
+</style>

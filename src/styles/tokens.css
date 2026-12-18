@@ -1,0 +1,61 @@
+:root {
+  color-scheme: light dark;
+
+  /* Colour (DESIGN.md section 4) */
+  --paper: #f6f2ea;
+  --paper-2: #ede6d9;
+  --paper-3: #fbf8f2;
+  --ink: #15202b;
+  --ink-2: #4a5561;
+  --rule: #cfc6b6;
+  --teal: #00645b;
+  --teal-ink: #ffffff;
+  --teal-wash: #dcebe5;
+  --amber: #8f4e06;
+  --amber-wash: #f4e4cc;
+  --brick: #a23b2a;
+  --shadow: 0 1px 0 rgb(21 32 43 / 0.04), 0 12px 32px -18px rgb(21 32 43 / 0.28);
+
+  /* Type families */
+  --f-display: 'GFS Didot', 'Didot', 'Bodoni 72', Georgia, serif;
+  --f-text: 'Literata Variable', Georgia, 'Times New Roman', serif;
+  --f-ui: 'Commissioner Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Type scale (fluid 390px -> 1440px) */
+  --t-display-xl: clamp(2.75rem, 1.2rem + 5.1vw, 6.25rem);
+  --t-display-l: clamp(2.25rem, 1.35rem + 3.4vw, 4.5rem);
+  --t-display-m: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem);
+  --t-h3: clamp(1.5rem, 1.35rem + 0.6vw, 2rem);
+  --t-lede: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
+  --t-body: 1.125rem;
+  --t-ui: 0.9375rem;
+  --t-label: 0.75rem;
+
+  /* Space */
+  --gutter: 24px;
+  --side: clamp(20px, 5vw, 64px);
+  --max: 1320px;
+  --section: clamp(88px, 11vw, 160px);
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --paper: #12181e;
+    --paper-2: #1a222a;
+    --paper-3: #1e2730;
+    --ink: #f2ede3;
+    --ink-2: #b9b2a6;
+    --rule: #34404b;
+    --teal: #3fb3a4;
+    --teal-ink: #0c1216;
+    --teal-wash: #173a37;
+    --amber: #e3a457;
+    --amber-wash: #3a2a17;
+    --brick: #e07a66;
+    --shadow: 0 1px 0 rgb(0 0 0 / 0.2), 0 16px 40px -20px rgb(0 0 0 / 0.7);
+  }
+}

@@ -1,0 +1,17 @@
+---
+// Shared section shell: margin column (section number + label) and body.
+interface Props { id: string; num: string; label: string; title: string; class?: string }
+const { id, num, label, title, class: cls } = Astro.props;
+---
+<section id={id} class:list={['section', cls]} aria-labelledby={`${id}-title`}>
+  <div class="wrap grid">
+    <div class="section__margin label" aria-hidden="true">
+      <span class="section__num">{num}</span>
+      <span>{label}</span>
+    </div>
+    <div class="section__body">
+      <h2 id={`${id}-title`} class="display section__title" data-reveal>{title}</h2>
+      <slot />
+    </div>
+  </div>
+</section>

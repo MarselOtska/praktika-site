@@ -1,0 +1,46 @@
+---
+import SectionFrame from './SectionFrame.astro';
+import type { Dict } from '../i18n';
+interface Props { dict: Dict }
+const s = Astro.props.dict.steps;
+---
+<SectionFrame id="how" num={s.num} label={s.label} title={s.title}>
+  <ol class="steps" role="list">
+    {s.items.map((it, i) => (
+      <li class="step">
+        <span class="display step__n" aria-hidden="true">{i + 1}</span>
+        <div class="step__copy">
+          <h3 class="step__title">{it.title}</h3>
+          <p class="step__text">{it.text}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</SectionFrame>
+
+<style>
+  .steps {
+    margin: clamp(40px, 5vw, 72px) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(32px, 4vw, 56px);
+  }
+  .step { border-top: 1px solid var(--ink); padding-top: 18px; }
+  .step__n {
+    display: block;
+    font-size: clamp(6rem, 4rem + 8vw, 11rem);
+    line-height: 0.8;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+  .step:last-child .step__n { color: var(--teal); }
+  .step__title { font-size: var(--t-h3); font-weight: 500; line-height: 1.2; margin-bottom: 10px; }
+  .step__text { color: var(--ink-2); text-wrap: pretty; }
+  @media (max-width: 899px) {
+    .steps { grid-template-columns: 1fr; }
+    .step { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start; }
+    .step__n { font-size: 5.5rem; margin: 0; min-width: 0.6em; }
+  }
+</style>
