@@ -3,6 +3,7 @@ import '../styles/fonts.css';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import type { Dict } from '../i18n';
+import { withBase } from '../lib/url';
 import didotGreek from '@fontsource/gfs-didot/files/gfs-didot-greek-400-normal.woff2?url';
 import didotLatin from '@fontsource/gfs-didot/files/gfs-didot-latin-400-normal.woff2?url';
 import literataGreek from '@fontsource-variable/literata/files/literata-greek-wght-normal.woff2?url';
@@ -11,12 +12,12 @@ import literataLatin from '@fontsource-variable/literata/files/literata-latin-wg
 interface Props { dict: Dict }
 const { dict } = Astro.props;
 const site = Astro.site ?? new URL('https://praktika.example');
-const elUrl = new URL('/', site).href;
-const enUrl = new URL('/en/', site).href;
+const elUrl = new URL(withBase('/'), site).href;
+const enUrl = new URL(withBase('/en/'), site).href;
 const canonical = dict.lang === 'en' ? enUrl : elUrl;
 // Preload the faces that paint the hero headline and lede (the LCP text).
 const preloads = dict.lang === 'en' ? [didotLatin, literataLatin] : [didotGreek, literataGreek];
-const ogImage = new URL('/og.png', site).href;
+const ogImage = new URL(withBase('/og.png'), site).href;
 ---
 <!doctype html>
 <html lang={dict.lang}>
@@ -30,7 +31,7 @@ const ogImage = new URL('/og.png', site).href;
     <link rel="alternate" hreflang="el" href={elUrl} />
     <link rel="alternate" hreflang="en" href={enUrl} />
     <link rel="alternate" hreflang="x-default" href={elUrl} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
     <meta name="theme-color" content="#f6f2ea" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#12181e" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />

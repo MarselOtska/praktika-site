@@ -50,3 +50,11 @@ The full contract is in [DESIGN.md](DESIGN.md). In short:
 - Keyboard focus ring, skip link, 44px targets, no horizontal scroll at 320px, AA contrast in light and dark.
 
 Copy edits go in `src/i18n/el.ts` and `src/i18n/en.ts`; both pages share one set of components.
+
+## Deployment
+
+Live: https://marselotska.github.io/praktika-site/ (Greek) and https://marselotska.github.io/praktika-site/en/ (English).
+
+Every push to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/pages.yml`, actions pinned to commit SHAs). The workflow sets `SITE_URL` and `BASE_PATH` so links work under `/praktika-site/`; locally both default to the root.
+
+Running tests: Astro 7 `astro preview` detaches, so start it first (`pnpm preview`), then `pnpm test`, then `pnpm exec astro preview stop`.
