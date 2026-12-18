@@ -69,18 +69,20 @@ No photography. The imagery *is* the product: the transcript sheet, the decision
 
 ## 7. Signature moment (hero)
 
-"From conversation to decision." A paper sheet shows three timestamped Greek transcript lines from a fictional agency call. Sequence, once on load (total ≈ 2.4s):
+"From conversation to decision." A paper sheet shows three timestamped Greek transcript lines from a fictional agency call. Sequence, once on load (total ≈ 3s):
+On desktop two decorative slices settle around each line of the headline while the waveform sweeps across the page. Keep all original text accessible.
+
 1. Line 2 gets a teal underline drawn left→right (400ms).
 2. A thin ink connector draws from the underline to a **decision card** on the right (500ms, SVG stroke-dashoffset).
-3. Decision card fades/slides 8px in with chips: «Απόφαση», owner «Μαρία Κ.», date «Παρ 24/1» with amber «Προς επιβεβαίωση».
+3. Decision card moves out of the selected quote on desktop and rises 8px on mobile with chips: «Απόφαση», owner «Μαρία Κ.», date «Παρ 24/1» with amber «Προς επιβεβαίωση».
 4. Amber chip turns teal «Επιβεβαιώθηκε» (180ms).
-5. Email preview slides up beneath; a rotated teal stamp «ΕΓΚΡΙΘΗΚΕ» presses in (scale 1.15→1, 220ms, slight ink-spread blur).
+5. Email preview expands from the decision on desktop and slides up on mobile; a rotated teal stamp «ΕΓΚΡΙΘΗΚΕ» presses in (scale 1.15→1, 220ms, slight ink-spread blur).
 
 `prefers-reduced-motion`: render the final state, no movement. Replay button (small, mono "↻ Ξανά") for curious visitors.
 
 ## 8. Motion rules
 
-- Easing: `cubic-bezier(0.2, 0.7, 0.1, 1)` for entrances; 160–500ms; nothing loops.
+- Easing: `cubic-bezier(0.2, 0.7, 0.1, 1)` for entrances; 160–850ms; nothing loops.
 - Scroll reveals: sections' first heading line rises 12px + fades once, via IntersectionObserver. No scroll-jacking, no smooth-scroll libraries.
 - Hover on links: underline thickens from 1px to 2px; buttons darken 6%.
 

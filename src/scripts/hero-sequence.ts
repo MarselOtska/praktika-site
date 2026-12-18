@@ -1,3 +1,4 @@
+import { introduceTitle, transfer } from './motion';
 // Hero signature sequence (DESIGN.md section 7). Runs once on load; the
 // final state is the default markup, so no-JS and reduced-motion users see it.
 
@@ -5,9 +6,9 @@ const STEPS: Array<[cls: string, at: number]> = [
   ['s1', 250], // teal underline under line 2 (400ms)
   ['s2', 650], // connector draws to the decision card (500ms)
   ['s3', 1100], // decision card rises in
-  ['s4', 1650], // amber "needs review" turns teal "confirmed" (180ms)
-  ['s5', 1900], // email slides up
-  ['s6', 2180], // stamp presses in (220ms)
+  ['s4', 1770], // amber "needs review" turns teal "confirmed" (180ms)
+  ['s5', 2100], // email slides up
+  ['s6', 2680], // stamp presses in (220ms)
 ];
 const ALL = STEPS.map(([c]) => c);
 
@@ -45,6 +46,8 @@ export function initHeroSequence(): void {
   const fig = document.querySelector<HTMLElement>('[data-hero-demo]');
   if (!fig) return;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  introduceTitle();
+  const active: Animation[] = [];
   let timers: number[] = [];
 
   const finish = () => {
@@ -53,6 +56,7 @@ export function initHeroSequence(): void {
   };
 
   const run = () => {
+    active.splice(0).forEach(animation => animation.cancel());
     timers.forEach(clearTimeout);
     timers = [];
     delete fig.dataset.done;
@@ -63,8 +67,20 @@ export function initHeroSequence(): void {
       return;
     }
     void fig.offsetWidth; // commit the reset state before animating
-    for (const [cls, at] of STEPS) timers.push(window.setTimeout(() => fig.classList.add(cls), at));
-    timers.push(window.setTimeout(finish, 2450));
+    const wide = matchMedia('(min-width: 900px)').matches && !!Element.prototype.animate;
+    if (wide) {
+      active.push(fig.querySelector('.demo__wave')!.animate([
+        { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0)' }
+      ], { duration: 850, easing: 'ease-out' }));
+    }
+    for (const [cls, at] of STEPS) timers.push(window.setTimeout(() => {
+      fig.classList.add(cls);
+      if (!wide || (cls !== 's3' && cls !== 's5')) return;
+      const source = fig.querySelector<HTMLElement>(cls === 's3' ? '[data-hl]' : '.demo__decision');
+      const target = fig.querySelector<HTMLElement>(cls === 's3' ? '[data-card]' : '[data-mail]');
+      if (source && target) active.push(transfer(source, target));
+    }, at));
+    timers.push(window.setTimeout(finish, 3000));
   };
 
   let raf = 0;
@@ -75,6 +91,7 @@ export function initHeroSequence(): void {
   window.addEventListener('resize', redraw, { passive: true });
   document.fonts?.ready.then(redraw);
 
+  reduce.addEventListener('change', () => { if (reduce.matches) run(); });
   fig.querySelector('[data-replay]')?.addEventListener('click', run);
   run();
 }
