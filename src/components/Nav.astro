@@ -1,10 +1,11 @@
 ---
 import SigmaMark from './SigmaMark.astro';
 import { mailto, type Dict } from '../i18n';
+import { withBase } from '../lib/url';
 interface Props { dict: Dict }
 const { dict } = Astro.props;
 const isEn = dict.lang === 'en';
-const home = isEn ? '/en/' : '/';
+const home = withBase(isEn ? '/en/' : '/');
 ---
 <header class="nav">
   <div class="wrap nav__inner">
@@ -19,9 +20,9 @@ const home = isEn ? '/en/' : '/';
     </nav>
     <div class="nav__end">
       <ul class="nav__lang" role="list" aria-label={dict.nav.langLabel}>
-        <li><a href="/" lang="el" hreflang="el" aria-current={!isEn ? 'page' : undefined}>ΕΛ</a></li>
+        <li><a href={withBase('/')} lang="el" hreflang="el" aria-current={!isEn ? 'page' : undefined}>ΕΛ</a></li>
         <li aria-hidden="true">/</li>
-        <li><a href="/en/" lang="en" hreflang="en" aria-current={isEn ? 'page' : undefined}>EN</a></li>
+        <li><a href={withBase('/en/')} lang="en" hreflang="en" aria-current={isEn ? 'page' : undefined}>EN</a></li>
       </ul>
       <a class="btn nav__cta" href={mailto(dict)}>{dict.nav.cta}</a>
     </div>
