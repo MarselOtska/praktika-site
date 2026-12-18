@@ -70,3 +70,15 @@ test('language switch links between locales', async ({ page }) => {
   await expect(page).toHaveURL(/\/en\/$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
+
+test('replay respects a mid-sequence change to reduced motion', async ({ page }) => {
+  await page.goto('/');
+  const demo = page.locator('[data-hero-demo]');
+  await page.locator('[data-hero-demo].s3').waitFor();
+  await page.locator('[data-replay]').click();
+  await expect(demo).not.toHaveClass(/\bs3\b/);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(demo).toHaveAttribute('data-done', 'true', { timeout: 1000 });
+  await expect(page.locator('[data-stamp]')).toBeVisible();
+  await expect(page.locator('.hero__title [aria-hidden]')).toHaveCount(0);
+});
