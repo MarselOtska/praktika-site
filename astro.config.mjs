@@ -7,7 +7,7 @@ export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
   i18n: {
     locales: ['el', 'en'],
-    defaultLocale: 'el',
+    defaultLocale: 'en',
     routing: { prefixDefaultLocale: false },
   },
   build: { inlineStylesheets: 'always' },

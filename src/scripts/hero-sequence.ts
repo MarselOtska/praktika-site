@@ -92,6 +92,16 @@ export function initHeroSequence(): void {
   document.fonts?.ready.then(redraw);
 
   reduce.addEventListener('change', () => { if (reduce.matches) run(); });
-  fig.querySelector('[data-replay]')?.addEventListener('click', run);
+  // A visitor who scrolled past the first frame gets the full story once.
+  const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.intersectionRatio >= .4)) return;
+    observer?.disconnect();
+    if (!reduce.matches && fig.classList.contains('s3')) run();
+  }, { threshold: .4 }) : null;
+  observer?.observe(fig);
+  fig.querySelector('[data-replay]')?.addEventListener('click', () => {
+    observer?.disconnect();
+    run();
+  });
   run();
 }

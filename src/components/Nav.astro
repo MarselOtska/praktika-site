@@ -5,7 +5,7 @@ import { withBase } from '../lib/url';
 interface Props { dict: Dict }
 const { dict } = Astro.props;
 const isEn = dict.lang === 'en';
-const home = withBase(isEn ? '/en/' : '/');
+const home = withBase(isEn ? '/' : '/el/');
 ---
 <header class="nav">
   <div class="wrap nav__inner">
@@ -20,9 +20,9 @@ const home = withBase(isEn ? '/en/' : '/');
     </nav>
     <div class="nav__end">
       <ul class="nav__lang" role="list" aria-label={dict.nav.langLabel}>
-        <li><a href={withBase('/')} lang="el" hreflang="el" aria-current={!isEn ? 'page' : undefined}>ΕΛ</a></li>
+        <li><a href={withBase('/el/')} lang="el" hreflang="el" aria-current={!isEn ? 'page' : undefined}>ΕΛ</a></li>
         <li aria-hidden="true">/</li>
-        <li><a href={withBase('/en/')} lang="en" hreflang="en" aria-current={isEn ? 'page' : undefined}>EN</a></li>
+        <li><a href={withBase('/')} lang="en" hreflang="en" aria-current={isEn ? 'page' : undefined}>EN</a></li>
       </ul>
       <a class="btn nav__cta" href={mailto(dict)}>{dict.nav.cta}</a>
     </div>

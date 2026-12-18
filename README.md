@@ -1,16 +1,16 @@
 # Praktika — marketing site
 
-Bilingual landing page (Greek first at `/`, English at `/en/`) for Praktika, a tool that turns a recorded client meeting into a draft of decisions, owners and dates, each linked to its moment in the recording, which a project manager reviews, approves and sends to the client as a follow-up email in Greek or English. The page is a static Astro build with no framework runtime and about 2 KB of JavaScript.
+Bilingual landing page (English at `/`, Greek at `/el/`) for Praktika, a tool that turns a recorded client meeting into a draft of decisions, owners and dates, each linked to its moment in the recording, which a project manager reviews, approves and sends to the client as a follow-up email in Greek or English. The page is a static Astro build with no framework runtime.
 
-![Desktop hero, Greek](docs/screenshots/desktop-el.png)
+![Desktop hero, English](docs/screenshots/desktop-en.png)
 
-<img src="docs/screenshots/mobile-el.png" alt="Mobile hero, Greek" width="320">
+<img src="docs/screenshots/mobile-en.png" alt="Mobile hero, English" width="320">
 
 ## Stack
 
-- Astro 7 (static output, i18n routing: `el` default without prefix, `en` under `/en/`), TypeScript
+- Astro 7 (static output, i18n routing: `en` default without prefix, `el` under `/el/`), TypeScript
 - Plain CSS with custom properties (`src/styles/tokens.css`), no UI kit
-- Fonts self-hosted from Fontsource, Latin + Greek subsets only: GFS Didot, Literata, Commissioner, JetBrains Mono
+- Fonts self-hosted from Fontsource, Latin + Greek subsets only: Commissioner, JetBrains Mono
 - Playwright + axe-core for smoke, accessibility and screenshot tests
 
 ## Commands
@@ -43,17 +43,17 @@ docs/           screenshots/, design-qa.md (QA rounds, Lighthouse numbers)
 
 The full contract is in [DESIGN.md](DESIGN.md). In short:
 
-- A Greek editor's desk, not a SaaS dashboard: ink on warm paper, hairline rules, marginal section numbers, one teal accent where a human approved something.
+- Charcoal surfaces, cobalt signal paths, an isometric audio processor and a dot grid.
 - The imagery is the product: transcript sheet, decision card, email and approval stamp. No photography, no fake logos, testimonials or metrics. Demo data is fictional and labelled as such.
 - Every face renders Greek correctly; all-caps Greek is written without tonos.
-- The hero sequence plays once (about 2.4 s), has a replay button and shows its final state with `prefers-reduced-motion` or without JavaScript.
-- Keyboard focus ring, skip link, 44px targets, no horizontal scroll at 320px, AA contrast in light and dark.
+- The transcript sequence plays on entry (about 3 s), has a replay button and shows its final state with `prefers-reduced-motion` or without JavaScript.
+- Keyboard focus ring, skip link, 44px targets, no horizontal scroll at 320px, a dark palette for both system preferences.
 
 Copy edits go in `src/i18n/el.ts` and `src/i18n/en.ts`; both pages share one set of components.
 
 ## Deployment
 
-Live: https://marselotska.github.io/praktika-site/ (Greek) and https://marselotska.github.io/praktika-site/en/ (English).
+Live: https://marselotska.github.io/praktika-site/ (English) and https://marselotska.github.io/praktika-site/el/ (Greek).
 
 Every push to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/pages.yml`, actions pinned to commit SHAs). The workflow sets `SITE_URL` and `BASE_PATH` so links work under `/praktika-site/`; locally both default to the root.
 

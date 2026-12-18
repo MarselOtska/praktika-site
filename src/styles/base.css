@@ -219,3 +219,21 @@ a:hover { text-decoration-thickness: 2px; }
   #how .is-in + .steps .step:nth-child(3) { animation-delay: 160ms; }
   @keyframes step-in { from { opacity: .35; translate: 0 12px; } }
 }
+
+/* Structural rails and shared interaction surfaces */
+body .display { font-weight: 510; letter-spacing: -.045em; line-height: 1.07; }
+body .display em, body .problem em { font-style: normal; }
+body .nav .nav__inner { max-width:1512px; border-inline:1px solid var(--rule); padding-inline:clamp(12px,2vw,32px); }
+body .nav { padding-inline:clamp(12px,2vw,32px); background:var(--paper); }
+body .nav .nav__word { letter-spacing:-.05em; font-weight:580; }
+body .nav__brand svg { color:var(--teal); }
+body .btn:not(.btn--ghost) { --bg:#e0e7f2; --fg:#12151a; }
+body .btn:not(.btn--ghost):hover { --bg:#97baff; }
+body .btn--ghost { border-color:#636b78; }
+body .btn--ghost:hover { background:#2b3038; }
+body .section__num,body .step__n {color:var(--teal);}
+body .review__art { background:radial-gradient(#ffffff18 1px,transparent 1px) 0 0/12px 12px,var(--paper-2); }
+body .chip { border-radius:3px; }
+body .plate--main {border-color:var(--teal);background:linear-gradient(145deg,#222e42,var(--paper-2) 65%);}
+body .section__title {font-size:clamp(2rem,4.2vw,4rem);}
+body .section:nth-of-type(even) {background:#17191c;}
