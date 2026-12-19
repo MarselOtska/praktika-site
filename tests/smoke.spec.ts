@@ -17,7 +17,7 @@ for (const p of pages) {
     }
     await expect(page.locator('details')).toHaveCount(6);
     const cta = page.getByRole('link', { name: p.cta }).first();
-    const subject = p.lang === 'en' ? 'Praktika pilot' : 'Πιλοτικό Praktika';
+    const subject = p.lang === 'en' ? 'Voxilo pilot' : 'Πιλοτικό Voxilo';
     const href = 'mailto:marselotska@gmail.com?subject=' + encodeURIComponent(subject);
     await expect(cta).toHaveAttribute('href', href);
     await expect(page.locator('a[href^="mailto:"]')).toHaveCount(6);

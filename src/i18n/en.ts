@@ -7,14 +7,14 @@ const en: Dict = {
   lang: 'en',
   ogLocale: 'en_GB',
   meta: {
-    title: 'Praktika: from conversation to decisions',
+    title: 'Voxilo: from conversation to decisions',
     description:
-      'Praktika turns a recorded client meeting into a draft with decisions, owners and dates. You review, approve and send the follow-up email, in Greek or English.',
+      'Voxilo turns a recorded client meeting into a draft with decisions, owners and dates. You review, approve and send the follow-up email, in Greek or English.',
   },
   skip: 'Skip to content',
   nav: {
     label: 'Main navigation',
-    home: 'Praktika, home',
+    home: 'Voxilo, home',
     links: [
       { href: '#how', label: 'How it works' },
       { href: '#trust', label: 'Security' },
@@ -75,7 +75,7 @@ const en: Dict = {
     num: '§ 02',
     label: 'THE REVIEW',
     title: 'Every decision has a source',
-    intro: 'Praktika does not write a summary for you to take on faith. It shows where every line came from, so you can check it in seconds.',
+    intro: 'Voxilo does not write a summary for you to take on faith. It shows where every line came from, so you can check it in seconds.',
     cols: [
       {
         k: 'AUDIO',
@@ -105,7 +105,7 @@ const en: Dict = {
       },
       {
         title: 'Review',
-        text: 'Praktika proposes decisions, owners and dates. Every item opens its moment in the recording. Correct whatever needs correcting.',
+        text: 'Voxilo proposes decisions, owners and dates. Every item opens its moment in the recording. Correct whatever needs correcting.',
       },
       {
         title: 'Send',
@@ -119,7 +119,7 @@ const en: Dict = {
     title: 'What changes in practice',
     caption: 'Three ways to produce minutes for a client meeting',
     rowHead: 'Criterion',
-    cols: ['Handwritten minutes', 'Generic transcriber', 'Praktika'],
+    cols: ['Handwritten minutes', 'Generic transcriber', 'Voxilo'],
     yes: 'Yes',
     no: 'No',
     rows: [
@@ -212,9 +212,9 @@ const en: Dict = {
     privacy: 'Privacy',
     terms: 'Terms',
     made: 'Made in Athens',
-    rights: '© 2026 Praktika',
+    rights: '© 2026 Voxilo',
   },
-  mailSubject: 'Praktika pilot',
+  mailSubject: 'Voxilo pilot',
 };
 
 export default en;

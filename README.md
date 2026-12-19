@@ -1,6 +1,6 @@
-# Praktika — marketing site
+# Voxilo — marketing site
 
-Bilingual landing page (English at `/`, Greek at `/el/`) for Praktika, a tool that turns a recorded client meeting into a draft of decisions, owners and dates, each linked to its moment in the recording, which a project manager reviews, approves and sends to the client as a follow-up email in Greek or English. The page is a static Astro build with no framework runtime.
+Bilingual landing page (English at `/`, Greek at `/el/`) for Voxilo, a tool that turns a recorded client meeting into a draft of decisions, owners and dates, each linked to its moment in the recording, which a project manager reviews, approves and sends to the client as a follow-up email in Greek or English. The page is a static Astro build with no framework runtime.
 
 ![Desktop hero, English](docs/screenshots/desktop-en.png)
 

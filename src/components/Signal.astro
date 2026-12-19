@@ -1,5 +1,5 @@
 ---
-const bars = Array.from({length: 63}, (_, i) => 4 + Math.abs(Math.sin(i * 1.94) * Math.cos(i * .19)) * (i < 9 || i > 54 ? 24 : 82));
+import VoiceRibbon from './VoiceRibbon.astro';
 ---
 <svg viewBox="0 0 900 600" fill="none" aria-hidden="true" class="signal">
   <defs>
@@ -38,8 +38,8 @@ const bars = Array.from({length: 63}, (_, i) => 4 + Math.abs(Math.sin(i * 1.94) 
     <g transform="matrix(.86 -.5 .86 .5 0 0)">
       {[-108,-72,-36,0,36,72,108].map(x=><path d={'M'+x+' -109v218'} stroke="#ffffff13"/>)}
       <rect x="-111" y="-58" width="222" height="116" rx="7" fill="#171a20" stroke="#444b57"/>
-      {bars.map((h,i)=><rect class="bar" x={i*3.2-100} y={-h/2} width="2.1" height={h} rx="1" fill={i>19 && i<45?'#96bcff':'#616e84'} style={'animation-delay:'+i*12+'ms'}/>)}
-      <text x="-105" y="-78" fill="#d2d7e0" font-size="12">PRAKTIKA / 01</text>
+      <VoiceRibbon />
+      <text x="-105" y="-78" fill="#d2d7e0" font-size="12">VOXILO / 01</text>
       <text x="15" y="90" fill="#b9c9e6" font-size="12">00:14:32</text>
     </g>
     <circle cx="-83" cy="88" r="3" fill="white"/>
@@ -52,7 +52,5 @@ const bars = Array.from({length: 63}, (_, i) => 4 + Math.abs(Math.sin(i * 1.94) 
   @media (prefers-reduced-motion:no-preference) {
     .trace {stroke-dasharray:6 1400;animation:travel 3s ease-in-out forwards}
     @keyframes travel {0%{stroke:#99c2ff;stroke-width:3}98%{stroke-dashoffset:-1300}100%{stroke-dasharray:none}}
-    .bar { transform-box:fill-box;transform-origin:center;animation:pulse 800ms var(--ease) backwards; }
-    @keyframes pulse { from { transform:scaleY(.08) } }
   }
 </style>

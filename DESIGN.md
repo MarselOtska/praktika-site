@@ -1,4 +1,4 @@
-# Praktika · Signal
+# Voxilo · Signal
 
 English is the default at `/`. Greek lives at `/el/`. Existing English bookmarks at `/en/` remain valid and canonicalize to the root. Both pages use the same structure and a fictional Greek meeting.
 
