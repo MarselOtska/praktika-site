@@ -1,6 +1,6 @@
 # Voxilo — marketing site
 
-Bilingual landing page (English at `/`, Greek at `/el/`) for Voxilo, a tool that turns a recorded client meeting into a draft of decisions, owners and dates, each linked to its moment in the recording, which a project manager reviews, approves and sends to the client as a follow-up email in Greek or English. The page is a static Astro build with no framework runtime.
+English-first Astro site with a Greek translation at `/el/`. The interactive sample uses a fictional Greek recording and local draft templates. It has no production transcription, calendar access or automated sending.
 
 ![Desktop hero, English](docs/screenshots/desktop-en.png)
 
@@ -61,4 +61,4 @@ Running tests: Astro 7 `astro preview` detaches, so start it first (`pnpm previe
 
 ## Sample studio
 
-The three numbered nodes launch a native dialog. The clip is a fictional Greek sentence synthesized with eSpeak NG. The editable English message uses a local template. No microphone, external model, mail service or customer recording is connected. Pilot enquiries open the visitor’s email app with the public contact address and a localized subject. Replace the preview notices with reviewed operator details and terms before selling.
+The three numbered nodes launch a native dialog. The clip is a fictional Greek sentence synthesized with eSpeak NG. Greek and English drafts keep separate edits for each owner and deadline until reload. No microphone, external model, mail service or customer recording is connected. Pilot enquiries open the visitor’s email app with the public contact address and a localized subject. Replace the preview notices with reviewed operator details and terms before selling.

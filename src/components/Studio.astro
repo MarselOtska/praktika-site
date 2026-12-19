@@ -21,11 +21,14 @@ const stages=en?['Listen','Review','Draft']:['Ακρόαση','Έλεγχος','
     <div class="mono">{dict.demo.cardLabel} / 00:14:32</div>
     <h3>{dict.demo.cardText}</h3>
     <label>{en?'Owner':'Υπεύθυνος'}<input id="owner" maxlength="70" value="Maria K."/></label>
-    <label>{en?'Deadline in English':'Προθεσμία στα αγγλικά'}<input id="due" maxlength="70" value="Friday"/></label>
-    <button class="btn" data-next="2">{en?'Create English draft':'Δημιουργία στα αγγλικά'} →</button>
+    <label>{en?'Deadline':'Προθεσμία'}<input id="due" maxlength="70" value="Friday"/></label>
+    <button class="btn" data-next="2">{en?'Create draft':'Δημιουργία προσχεδίου'} →</button>
   </div>
   <div data-panel hidden>
-    <label>{en?'Edit your English email':'Επεξεργασία email στα αγγλικά'}<textarea lang="en" rows="8"></textarea></label>
+    <label>{en?'Email language':'Γλώσσα email'}
+      <select><option value="en">English</option><option value="el">Ελληνικά</option></select>
+    </label>
+    <label>{en?'Edit your email':'Επεξεργασία email'}<textarea lang="en" rows="8"></textarea></label>
     <button class="btn" data-copy>{en?'Copy email':'Αντιγραφή email'}</button>
     <span role="status"></span>
   </div>
@@ -38,22 +41,42 @@ const stages=en?['Listen','Review','Draft']:['Ακρόαση','Έλεγχος','
   const draft=studio.querySelector('textarea')!;
   const status=studio.querySelector('[role=status]')!;
   const english=document.documentElement.lang==='en';
-  let previous='';
+  const language=studio.querySelector('select')!;
+  const edits=new Map<string,string>();
+  let current='';
+  function renderDraft(){
+    const [owner,due]=Array.from(studio.querySelectorAll('input'),input=>input.value.trim()||input.defaultValue);
+    const greek=language.value==='el';
+    const name=greek && owner==='Maria K.'?'Μαρία Κ.':owner;
+    const deadline=greek && due==='Friday'?'Παρασκευή':due;
+    const lines=greek
+      ? ['Καλησπέρα σας,','Ευχαριστούμε για τη συνάντηση. Συμφωνήσαμε να σταλούν τα τελικά κείμενα για τον ιστότοπο.',
+         'Υπεύθυνος αποστολής: '+name+'\nΠροθεσμία: '+deadline,'Ενημερώστε μας αν χρειάζεται κάποια αλλαγή.','Με εκτίμηση,\nStudio Kyma']
+      : ['Hi team,','Thanks for meeting today. '+owner+' will send the final website copy by '+due+'.','Please let me know if anything needs adjusting.','Best,\nStudio Kyma'];
+    current=JSON.stringify([language.value,owner,due]);
+    draft.lang=language.value;
+    draft.value=edits.get(current)??lines.join('\n\n');
+    status.textContent='';
+  }
+  draft.addEventListener('input',()=>{edits.set(current,draft.value);status.textContent=''});
+  language.addEventListener('change',renderDraft);
   function showStep(index:number){
     audio.pause();
     status.textContent='';
-    if(index===2){
-      const [owner,due]=Array.from(studio.querySelectorAll('input'),input=>input.value.trim()||input.defaultValue);
-      const message=['Hi team,','Thanks for meeting today. '+owner+' will send the final website copy by '+due+'.','Please let me know if anything needs adjusting.','Best,\nStudio Kyma'].join('\n\n');
-      if(message!==previous) draft.value=previous=message;
-    }
+    if(index===2) renderDraft();
     panels.forEach((panel,i)=>panel.hidden=i!==index);
     studio.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
     if(!studio.open) studio.showModal();
     studio.querySelector<HTMLButtonElement>('[data-step="'+index+'"]')?.focus();
   }
   document.querySelectorAll<HTMLElement>('[data-open],[data-step],[data-next]').forEach(button=>{
-    button.addEventListener('click',()=>showStep(Number(button.dataset.open??button.dataset.step??button.dataset.next)));
+    button.addEventListener('click',()=>{
+      showStep(Number(button.dataset.open??button.dataset.step??button.dataset.next));
+      if(button.hasAttribute('data-listen')){
+        audio.currentTime=0;
+        audio.play().catch(()=>audio.focus());
+      }
+    });
   });
   studio.querySelector('.close')!.addEventListener('click',()=>studio.close());
   studio.addEventListener('close',()=>audio.pause());
@@ -87,7 +110,7 @@ const stages=en?['Listen','Review','Draft']:['Ακρόαση','Έλεγχος','
   [aria-pressed=true] {color:var(--teal);box-shadow:inset 0 -2px var(--teal)}
   .mono {color:var(--teal);font-size:.8rem}
   blockquote,h3 {margin:18px 0;font:500 1.35rem/1.4 var(--f-ui)}
-  audio,input,textarea {width:100%;display:block;margin:6px 0 16px}
-  input,textarea {border:1px solid #606b7c;background:#131518;color:white;font:1rem/1.4 var(--f-ui);padding:10px;}
+  audio,input,select,textarea {width:100%;display:block;margin:6px 0 16px}
+  input,select,textarea {border:1px solid #606b7c;background:#131518;color:white;font:1rem/1.4 var(--f-ui);padding:10px;}
   @media(prefers-reduced-motion:no-preference){[data-panel]:not([hidden]){animation:enter .35s var(--ease)}@keyframes enter{from{opacity:0;translate:0 8px}}}
 </style>
