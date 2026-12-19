@@ -2,22 +2,28 @@
 import SigmaMark from './SigmaMark.astro';
 import type { Dict } from '../i18n';
 interface Props { dict: Dict }
+const en = Astro.props.dict.lang==='en';
 const f = Astro.props.dict.footer;
 ---
 <footer class="foot">
   <div class="wrap foot__row">
     <p class="foot__brand ui"><SigmaMark size={22} /> <span>{f.rights}</span></p>
-    <p class="mono foot__co" lang="el">{f.company}</p>
+
     <ul class="foot__links ui" role="list">
       <li><a href="#privacy">{f.privacy}</a></li>
       <li><a href="#terms">{f.terms}</a></li>
       <li class="muted">{f.made}</li>
     </ul>
   </div>
+  <div class="wrap notices">
+    <article id="privacy"><h3>{f.privacy}</h3><p>{en?'This demo uses fictional data. Edits stay in the page until reload. Copying places text on your device clipboard. GitHub Pages serves the files and may log your IP address.':'Η δοκιμή χρησιμοποιεί φανταστικά δεδομένα. Οι αλλαγές μένουν στη σελίδα μέχρι την ανανέωση. Η αντιγραφή αποθηκεύει κείμενο στο πρόχειρο της συσκευής σας. Το GitHub Pages ενδέχεται να καταγράφει τη διεύθυνση IP σας.'} <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy</a></p></article>
+    <article id="terms"><h3>{f.terms}</h3><p>{en?'This preview uses a scripted example. It does not record meetings, accept uploads, send messages or take payment. Prices are indicative. Do not enter confidential information.':'Η προεπισκόπηση χρησιμοποιεί προκαθορισμένο παράδειγμα. Δεν καταγράφει συναντήσεις, δεν δέχεται αρχεία ή πληρωμές και δεν στέλνει μηνύματα. Οι τιμές είναι ενδεικτικές. Μην εισάγετε εμπιστευτικές πληροφορίες.'}</p></article>
+  </div>
   <div class="foot__mark" aria-hidden="true"><span class="display">Praktika</span></div>
 </footer>
 
 <style>
+  .notices article {margin-top:24px;max-width:76ch;color:var(--ink-2);font-size:.94rem}
   .foot { border-top: 1px solid var(--rule); padding-top: 32px; overflow: hidden; }
   .foot__row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; }
   .foot__brand { display: inline-flex; align-items: center; gap: 10px; }

@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 
 const pages = [
-  { path: '/el/', lang: 'el', h1: /Από τη συζήτηση/, cta: 'Ζητήστε πιλοτικό' },
-  { path: '/', lang: 'en', h1: /From conversation/, cta: 'Request a pilot' },
+  { path: '/el/', lang: 'el', h1: /Από τη συζήτηση/, cta: 'Διαθεσιμότητα' },
+  { path: '/', lang: 'en', h1: /From conversation/, cta: 'Pilot availability' },
 ];
 
 for (const p of pages) {
@@ -17,7 +17,7 @@ for (const p of pages) {
     }
     await expect(page.locator('details')).toHaveCount(6);
     const cta = page.getByRole('link', { name: p.cta }).first();
-    await expect(cta).toHaveAttribute('href', /^mailto:hello@praktika\.example/);
+    await expect(cta).toHaveAttribute('href', '#pilot');
     await expect(page.locator('[data-hero-demo]')).toHaveAttribute('data-done', 'true', { timeout: 5000 });
   });
 
@@ -82,3 +82,18 @@ test('replay respects a mid-sequence change to reduced motion', async ({ page })
   await expect(page.locator('[data-stamp]')).toBeVisible();
   await expect(page.locator('.hero__title [aria-hidden]')).toHaveCount(0);
 });
+
+for (const path of ['/', '/el/']) {
+  test('sample audio and edited draft '+path, async ({page})=>{
+    await page.goto(path);
+    await page.locator('.hot[data-open="0"]').click();
+    await page.locator('audio').evaluate(async a=>{if (!(a instanceof HTMLAudioElement)) throw Error(); await a.play();a.pause()});
+    await page.locator('[data-next="1"]').click();
+    await page.locator('#owner').fill('Anna');
+    await page.locator('#due').fill('Wednesday');
+    await page.locator('[data-next="2"]').click();
+    await expect(page.locator('textarea')).toHaveValue(/Anna will send the final website copy by Wednesday/);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('dialog')).toBeHidden();
+  });
+}

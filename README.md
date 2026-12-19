@@ -58,3 +58,7 @@ Live: https://marselotska.github.io/praktika-site/ (English) and https://marselo
 Every push to `main` builds the site and publishes it to GitHub Pages (`.github/workflows/pages.yml`, actions pinned to commit SHAs). The workflow sets `SITE_URL` and `BASE_PATH` so links work under `/praktika-site/`; locally both default to the root.
 
 Running tests: Astro 7 `astro preview` detaches, so start it first (`pnpm preview`), then `pnpm test`, then `pnpm exec astro preview stop`.
+
+## Sample studio
+
+The three numbered nodes launch a native dialog. The clip is a fictional Greek sentence synthesized with eSpeak NG. The editable English message uses a local template. No microphone, external model, mail service or customer recording is connected. Set CONTACT only after verifying the mailbox and update the pilot labels and release tests when opening registration. Replace the preview notices with reviewed operator details and terms before selling.

@@ -14,7 +14,7 @@ const bars = Array.from({length: 63}, (_, i) => 4 + Math.abs(Math.sin(i * 1.94) 
     <path id="panel" d="M-203 7Q-216 0 -203 -8L-11 -119Q0 -125 11 -119L203 -8Q216 0 203 7L11 118Q0 125 -11 118Z"/>
   </defs>
   <g stroke="#656971" stroke-width="1.25" stroke-linejoin="round">
-    <path d="M91 166V405L144 436L414 280L732 96L844 161V193L742 253"/>
+    <path class="trace" d="M91 166V405L144 436L414 280L732 96L844 161V193L742 253"/>
     <path stroke-dasharray="4 5" d="M142 454L368 584L653 420L547 358L745 244L652 190V136"/>
     <path d="M410 338L151 487L91 452V405M671 130L766 75L849 123"/>
   </g>
@@ -50,6 +50,8 @@ const bars = Array.from({length: 63}, (_, i) => 4 + Math.abs(Math.sin(i * 1.94) 
 <style>
   .signal { display:block; width:100%; font-family:var(--f-mono); }
   @media (prefers-reduced-motion:no-preference) {
+    .trace {stroke-dasharray:6 1400;animation:travel 3s ease-in-out forwards}
+    @keyframes travel {0%{stroke:#99c2ff;stroke-width:3}98%{stroke-dashoffset:-1300}100%{stroke-dasharray:none}}
     .bar { transform-box:fill-box;transform-origin:center;animation:pulse 800ms var(--ease) backwards; }
     @keyframes pulse { from { transform:scaleY(.08) } }
   }

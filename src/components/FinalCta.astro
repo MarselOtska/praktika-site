@@ -4,18 +4,18 @@ interface Props { dict: Dict }
 const { dict } = Astro.props;
 const f = dict.final;
 ---
-<section class="final section" aria-labelledby="final-title">
+<section id="pilot" class="final section" aria-labelledby="final-title">
   <div class="wrap grid">
     <div class="final__body">
       <h2 id="final-title" class="display final__title" data-reveal>{f.titleA} <em>{f.titleB}</em></h2>
-      <p class="final__text">{f.text}</p>
+      {CONTACT ? <><p class="final__text">{f.text}</p>
       <div class="final__row">
         <a class="btn" href={mailto(dict)}>
           {f.cta}
           <svg width="16" height="10" viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" /></svg>
         </a>
         <a class="mono final__mail" href={mailto(dict)}>{CONTACT}</a>
-      </div>
+      </div></> : <p class="final__text">{dict.lang==='en'?'Pilot requests are currently closed. Explore the fictional meeting while we prepare for launch.':'Οι αιτήσεις για το πιλοτικό πρόγραμμα είναι προσωρινά κλειστές. Δοκιμάστε το παράδειγμα.'} <a href="#demo">{dict.hero.ctaSecondary}</a></p>}
     </div>
   </div>
 </section>
