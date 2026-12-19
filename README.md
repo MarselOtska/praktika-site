@@ -61,4 +61,4 @@ Running tests: Astro 7 `astro preview` detaches, so start it first (`pnpm previe
 
 ## Sample studio
 
-The three numbered nodes launch a native dialog. The clip is a fictional Greek sentence synthesized with eSpeak NG. The editable English message uses a local template. No microphone, external model, mail service or customer recording is connected. Set CONTACT only after verifying the mailbox and update the pilot labels and release tests when opening registration. Replace the preview notices with reviewed operator details and terms before selling.
+The three numbered nodes launch a native dialog. The clip is a fictional Greek sentence synthesized with eSpeak NG. The editable English message uses a local template. No microphone, external model, mail service or customer recording is connected. Pilot enquiries open the visitor’s email app with the public contact address and a localized subject. Replace the preview notices with reviewed operator details and terms before selling.

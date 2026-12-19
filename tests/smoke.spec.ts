@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 
 const pages = [
-  { path: '/el/', lang: 'el', h1: /Από τη συζήτηση/, cta: 'Διαθεσιμότητα' },
-  { path: '/', lang: 'en', h1: /From conversation/, cta: 'Pilot availability' },
+  { path: '/el/', lang: 'el', h1: /Από τη συζήτηση/, cta: 'Ζητήστε πιλοτικό' },
+  { path: '/', lang: 'en', h1: /From conversation/, cta: 'Request a pilot' },
 ];
 
 for (const p of pages) {
@@ -17,7 +17,11 @@ for (const p of pages) {
     }
     await expect(page.locator('details')).toHaveCount(6);
     const cta = page.getByRole('link', { name: p.cta }).first();
-    await expect(cta).toHaveAttribute('href', '#pilot');
+    const subject = p.lang === 'en' ? 'Praktika pilot' : 'Πιλοτικό Praktika';
+    const href = 'mailto:marselotska@gmail.com?subject=' + encodeURIComponent(subject);
+    await expect(cta).toHaveAttribute('href', href);
+    await expect(page.locator('a[href^="mailto:"]')).toHaveCount(6);
+    await expect(page.locator('a[href^="mailto:"]:not([href="' + href + '"])')).toHaveCount(0);
     await expect(page.locator('[data-hero-demo]')).toHaveAttribute('data-done', 'true', { timeout: 5000 });
   });
 
