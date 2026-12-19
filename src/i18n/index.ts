@@ -10,7 +10,7 @@ export function useDict(locale: string | undefined): Dict {
   return locale === 'en' ? en : el;
 }
 
-export const CONTACT: string = '';
+export const CONTACT: string = 'marselotska@gmail.com';
 
 export function mailto(dict: Dict): string {
   if (!CONTACT) return '#pilot';

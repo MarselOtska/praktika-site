@@ -1,0 +1,28 @@
+---
+const strands = Array.from({length: 21}, (_,i) => {
+  const phase = (i-10)/10;
+  return Array.from({length: 105}, (_,j) => {
+    const x = j*2-104;
+    const envelope = Math.cos(x*Math.PI/208)**2;
+    const y = envelope*(33*Math.sin(x/16+phase*1.9)+12*Math.sin(x/8-phase)+phase*9);
+    return (j?'L':'M')+x+' '+y.toFixed(1);
+  }).join(' ');
+});
+---
+<g class="ribbon" fill="none" stroke-linecap="round">
+  <defs>
+    <linearGradient id="voice-spectrum">
+      <stop stop-color="#637cff"/><stop offset=".34" stop-color="#67e4ff"/>
+      <stop offset=".6" stop-color="#e1efff"/><stop offset="1" stop-color="#956bff"/>
+    </linearGradient>
+  </defs>
+  {strands.map((d,i)=><path d={d} pathLength="1" stroke="url(#voice-spectrum)" stroke-width={i%5===0?1.7:.85} opacity={i%5===0?1:.64} style={'animation-delay:'+i*24+'ms'}/>)}
+</g>
+<style>
+  @media(prefers-reduced-motion:no-preference) {
+    .ribbon path {stroke-dasharray:1;animation:draw 1.3s var(--ease) backwards}
+    @keyframes draw {from{stroke-dashoffset:1}}
+    .ribbon {animation:breathe 1.8s ease-in-out 2}
+    @keyframes breathe {50%{transform:scaleY(.66)}}
+  }
+</style>
