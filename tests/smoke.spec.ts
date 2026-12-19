@@ -101,3 +101,23 @@ for (const path of ['/', '/el/']) {
     await expect(page.locator('dialog')).toBeHidden();
   });
 }
+
+for (const path of ['/', '/el/']) {
+  test('timestamp plays audio and each language keeps its own edits '+path, async ({page})=>{
+    await page.setViewportSize({width: 360, height: 740});
+    await page.goto(path);
+    await page.locator('[data-listen]').click();
+    await expect(page.locator('audio')).toHaveJSProperty('paused',false);
+    await page.locator('[data-step="2"]').click();
+    const draft=page.locator('textarea');
+    await draft.fill('English edits');
+    await page.locator('select').selectOption('el');
+    await expect(draft).toHaveValue(/Παρασκευή/);
+    await draft.fill('Ελληνικό κείμενο');
+    await page.locator('select').selectOption('en');
+    await expect(draft).toHaveValue('English edits');
+    await page.locator('select').selectOption('el');
+    await expect(draft).toHaveValue('Ελληνικό κείμενο');
+    await expect(page.locator('audio')).toHaveJSProperty('paused',true);
+  });
+}

@@ -1,7 +1,7 @@
 import type { Dict } from './index';
 
 // English mirrors the Greek page. The demo transcript stays in Greek on
-// purpose: the call happened in Greek, the follow-up goes out in English.
+// purpose: the call happened in Greek, the draft can be written in either language.
 
 const en: Dict = {
   lang: 'en',
@@ -9,7 +9,7 @@ const en: Dict = {
   meta: {
     title: 'Voxilo: from conversation to decisions',
     description:
-      'Voxilo turns a recorded client meeting into a draft with decisions, owners and dates. You review, approve and send the follow-up email, in Greek or English.',
+      'Try Voxilo with a fictional Greek meeting clip. Review the owner and deadline, then edit and copy a follow-up email in English or Greek.',
   },
   skip: 'Skip to content',
   nav: {
@@ -28,7 +28,7 @@ const en: Dict = {
     kicker: 'For Greek agencies with bilingual clients',
     titleA: 'From conversation',
     titleB: 'to decisions.',
-    sub: 'Turn Greek and English meetings into clear decisions, owners and deadlines. Review the draft, then send your client the follow-up.',
+    sub: 'Hear a Greek meeting excerpt, check who promised what and write the follow-up in Greek or English. Try it with fictional data.',
     ctaPrimary: 'Request a pilot',
     ctaSecondary: 'See how it works',
     note: '4-week pilot · €150 + VAT',
@@ -97,64 +97,64 @@ const en: Dict = {
   steps: {
     num: '§ 03',
     label: 'HOW IT WORKS',
-    title: 'Three steps, a person at the end',
+    title: 'Try the sample in three steps',
     items: [
       {
-        title: 'Upload',
-        text: 'The recording you already have. No bot joins your calls. Your Google or Microsoft calendar fills in the meeting title and attendees.',
+        title: 'Listen',
+        text: 'Play the sample from 00:14:32 and compare the Greek audio with the transcript.',
       },
       {
         title: 'Review',
-        text: 'Voxilo proposes decisions, owners and dates. Every item opens its moment in the recording. Correct whatever needs correcting.',
+        text: 'Check the owner and deadline against the quote. Edit either field to update the draft.',
       },
       {
-        title: 'Send',
-        text: 'Approve the follow-up email to your client, in Greek or English. It leaves only when you approve it.',
+        title: 'Copy',
+        text: 'Choose Greek or English. Edit the email and copy it into your mail app.',
       },
     ],
   },
   compare: {
     num: '§ 04',
     label: 'COMPARISON',
-    title: 'What changes in practice',
+    title: 'What the demo covers',
     caption: 'Three ways to produce minutes for a client meeting',
     rowHead: 'Criterion',
     cols: ['Handwritten minutes', 'Generic transcriber', 'Voxilo'],
     yes: 'Yes',
     no: 'No',
     rows: [
-      { k: 'Greek', v: [['yes', 'As good as the note-taker'], ['part', 'Depends on the tool'], ['yes', 'Greek and English in the same call']] },
-      { k: 'Link to the excerpt', v: [['no', 'From memory'], ['part', 'Full transcript only'], ['yes', 'Every decision at its moment']] },
-      { k: 'Approval before sending', v: [['part', 'Informal'], ['no', 'Not built in'], ['yes', 'Always, by a person']] },
-      { k: 'Calendar', v: [['no', 'Copied by hand'], ['part', 'Depends on the tool'], ['yes', 'Google or Microsoft']] },
-      { k: 'Email to the client', v: [['part', 'Written from scratch'], ['no', 'Copy and paste'], ['yes', 'Ready draft, Greek or English']] },
-      { k: 'EU hosting', v: [['part', 'Wherever the notebook is'], ['part', 'Depends on the provider'], ['yes', 'Yes']] },
+      { k: 'Greek', v: [['yes', 'As good as the note-taker'], ['part', 'Depends on the tool'], ['yes', 'Greek sample clip']] },
+      { k: 'Link to the excerpt', v: [['no', 'From memory'], ['part', 'Full transcript only'], ['yes', 'Sample timestamp']] },
+      { k: 'Approval before sending', v: [['part', 'Informal'], ['no', 'Not built in'], ['part', 'Manual copy only']] },
+      { k: 'Calendar', v: [['no', 'Copied by hand'], ['part', 'Depends on the tool'], ['no', 'Planned']] },
+      { k: 'Email to the client', v: [['part', 'Written from scratch'], ['no', 'Copy and paste'], ['yes', 'Editable bilingual draft']] },
+      { k: 'EU hosting', v: [['part', 'Wherever the notebook is'], ['part', 'Depends on the provider'], ['no', 'No upload service']] },
     ],
     legend: { yes: 'Yes', part: 'Partly', no: 'No' },
   },
   trust: {
     num: '§ 05',
     label: 'TRUST',
-    title: 'Plain commitments, in plain words',
+    title: 'Your data in this demo',
     items: [
-      { k: 'HOSTING', text: 'Recordings and minutes are hosted on infrastructure inside the European Union.' },
-      { k: 'DELETION', text: 'Audio is deleted 7 days after approval. That is the default, and you can change it.' },
-      { k: 'APPROVAL', text: 'Nothing is sent to your client without approval from a person on your team.' },
-      { k: 'TRAINING', text: 'Your data is not used to train models.' },
+      { k: 'HOSTING', text: 'GitHub Pages hosts the public demo. There is no recording upload.' },
+      { k: 'DELETION', text: 'Reloading clears draft edits. Your clipboard can retain copied text.' },
+      { k: 'APPROVAL', text: 'You copy the draft yourself. The demo cannot send email.' },
+      { k: 'TRAINING', text: 'The sample uses templates in your browser. No AI service receives your edits.' },
     ],
-    note: 'Only upload recordings you have permission to use.',
+    note: 'Use fictional details only. Do not email us recordings.',
   },
   pricing: {
     num: '§ 06',
     label: 'PRICING',
-    title: 'Start with a pilot',
+    title: 'Proposed pilot and pricing',
     plans: [
       {
         name: 'Pilot',
         term: '4 weeks',
         price: '€150',
         per: '+ VAT, one-off',
-        items: ['One team', 'Up to 20 recorded hours', 'One calendar, Google or Microsoft'],
+        items: ['One team', 'Up to 20 recorded hours', 'Calendar requirements review'],
         cta: 'Request a pilot',
         primary: true,
       },
@@ -163,12 +163,12 @@ const en: Dict = {
         term: 'Monthly',
         price: '€99',
         per: '+ VAT / month',
-        items: ['10 recorded hours a month', 'Email in Greek or English', 'Audio deleted 7 days after approval'],
+        items: ['10 recorded hours a month', 'Email in Greek or English', 'Retention agreed before onboarding'],
         cta: 'Contact us',
         primary: false,
       },
     ],
-    vat: 'Prices exclude VAT.',
+    vat: 'Indicative prices exclude VAT. Scope and availability are confirmed by email before any agreement.',
   },
   faq: {
     num: '§ 07',
@@ -177,27 +177,27 @@ const en: Dict = {
     items: [
       {
         q: 'Do I need permission to upload a recording?',
-        a: 'Yes. Only upload recordings you have permission to use. Let participants know before the recording starts.',
+        a: 'This demo accepts no uploads. Before recording a real meeting, check the applicable rules and obtain any required permissions.',
       },
       {
         q: 'Which languages does it support?',
-        a: 'Greek and English, including calls that move from one language to the other. You send the follow-up email in Greek or English.',
+        a: 'The sample audio is Greek. Switch between Greek and English drafts. Names and custom deadlines stay as entered.',
       },
       {
         q: 'Which calendars can I connect?',
-        a: 'Google or Microsoft. The calendar is only used to fill in the meeting title and attendees. No bot joins your calls.',
+        a: 'Google and Microsoft calendar connections are planned. The demo never requests calendar access.',
       },
       {
         q: 'When is the audio deleted?',
-        a: 'By default, 7 days after the minutes are approved. You can set a different period.',
+        a: 'Only a public synthetic clip is available. The demo never collects your recordings.',
       },
       {
         q: 'Who sees the data?',
-        a: 'Your team, and your client only once you approve and send the email. Data is hosted in the EU and is not used to train models.',
+        a: 'Draft edits stay in this tab. A pilot enquiry opens your mail app. Only send information you want to share with us.',
       },
       {
         q: 'What if it gets a name wrong?',
-        a: 'You correct it in the draft before approving. Every item links to its moment in the recording, so you can hear exactly what was said.',
+        a: 'Change the owner in Review, then reopen Draft. Check the message before copying it.',
       },
     ],
   },
