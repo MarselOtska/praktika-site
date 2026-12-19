@@ -1,4 +1,5 @@
 ---
+import Studio from './Studio.astro';
 import Signal from './Signal.astro';
 import HeroSheet from './HeroSheet.astro';
 import { mailto, type Dict } from '../i18n';
@@ -8,7 +9,7 @@ const h = dict.hero;
 ---
 <section class="hero" aria-labelledby="hero-title">
   <div class="wrap hero__grid">
-    <div class="diagram"><Signal /></div>
+    <div class="diagram"><Signal /><Studio dict={dict} /></div>
     <p class="label hero__kicker">{h.kicker}</p>
     <div class="hero__copy">
       <h1 id="hero-title" class="display hero__title">
@@ -17,8 +18,8 @@ const h = dict.hero;
       </h1>
       <p class="hero__sub">{h.sub}</p>
       <div class="hero__ctas">
-        <a class="btn" href={mailto(dict)}>{h.ctaPrimary}</a>
-        <a class="btn btn--ghost" href="#demo">{h.ctaSecondary}</a>
+        <a class="btn btn--ghost" href={mailto(dict)}>{h.ctaPrimary}</a>
+        <button class="btn" data-open="0" aria-haspopup="dialog">{dict.lang==='en'?'Try the demo':'Δοκιμή'}</button>
       </div>
       <p class="mono hero__note">{h.note}</p>
     </div>
@@ -35,7 +36,7 @@ const h = dict.hero;
 <style>
   .hero { padding:12px clamp(12px,2vw,32px) 24px; }
   .hero__grid { position:relative; isolation:isolate; border:1px solid var(--rule); padding:0; max-width:1512px; min-height:clamp(600px,48vw,716px); background:radial-gradient(#ffffff12 .8px, transparent 1px) 0 0/14px 14px; }
-  .diagram { position:absolute; width:min(67%,990px); left:1%; top:1%; z-index:-1; }
+  .diagram { position:absolute; width:min(67%,990px); left:1%; top:1%; z-index:0; }
   .hero__copy { position:absolute; width:43%; bottom:6%; right:3%; }
   .hero__kicker { color:var(--teal); margin-bottom:16px; }
   .hero__title { font-size:clamp(2.4rem,4vw,4rem); line-height:1.04; letter-spacing:-.05em; font-weight:510; }

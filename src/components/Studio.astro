@@ -1,0 +1,93 @@
+---
+import { withBase } from '../lib/url';
+import type { Dict } from '../i18n';
+interface Props { dict: Dict }
+const {dict}=Astro.props;
+const en=dict.lang==='en';
+const stages=en?['Listen','Review','Draft']:['Ακρόαση','Έλεγχος','Προσχέδιο'];
+---
+{stages.map((label,i)=><button class="hot" data-open={i} aria-haspopup="dialog" aria-label={label}>{i+1}</button>)}
+<dialog id="studio" aria-labelledby="sample-title">
+  <header><h2 id="sample-title">{en?'Meeting follow-up':'Σύνοψη συνάντησης'}</h2><button class="close" aria-label={en?'Close':'Κλείσιμο'}>×</button></header>
+  <p>{en?'Fictional example · Synthetic Greek voice · Template-based draft':'Φανταστικό παράδειγμα · Συνθετική φωνή · Προσχέδιο από πρότυπο'}</p>
+  <nav aria-label={en?'Demo steps':'Βήματα'}>{stages.map((label,i)=><button data-step={i}>{label}</button>)}</nav>
+  <div data-panel>
+    <div class="mono">00:14:32 / Μαρία Κ.</div>
+    <blockquote lang="el">{dict.demo.lines[1].text}</blockquote>
+    <audio controls preload="none" src={withBase('/meeting-el.mp3')} aria-label={stages[0]}></audio>
+    <button class="btn" data-next="1">{stages[1]} →</button>
+  </div>
+  <div data-panel hidden>
+    <div class="mono">{dict.demo.cardLabel} / 00:14:32</div>
+    <h3>{dict.demo.cardText}</h3>
+    <label>{en?'Owner':'Υπεύθυνος'}<input id="owner" maxlength="70" value="Maria K."/></label>
+    <label>{en?'Deadline in English':'Προθεσμία στα αγγλικά'}<input id="due" maxlength="70" value="Friday"/></label>
+    <button class="btn" data-next="2">{en?'Create English draft':'Δημιουργία στα αγγλικά'} →</button>
+  </div>
+  <div data-panel hidden>
+    <label>{en?'Edit your English email':'Επεξεργασία email στα αγγλικά'}<textarea lang="en" rows="8"></textarea></label>
+    <button class="btn" data-copy>{en?'Copy email':'Αντιγραφή email'}</button>
+    <span role="status"></span>
+  </div>
+  <p>{en?'Edits stay in this tab. Nothing is sent.':'Οι αλλαγές μένουν στην καρτέλα. Δεν γίνεται αποστολή.'}</p>
+</dialog>
+<script>
+  const studio=document.querySelector<HTMLDialogElement>('#studio')!;
+  const panels=studio.querySelectorAll<HTMLElement>('[data-panel]');
+  const audio=studio.querySelector('audio')!;
+  const draft=studio.querySelector('textarea')!;
+  const status=studio.querySelector('[role=status]')!;
+  const english=document.documentElement.lang==='en';
+  let previous='';
+  function showStep(index:number){
+    audio.pause();
+    status.textContent='';
+    if(index===2){
+      const [owner,due]=Array.from(studio.querySelectorAll('input'),input=>input.value.trim()||input.defaultValue);
+      const message=['Hi team,','Thanks for meeting today. '+owner+' will send the final website copy by '+due+'.','Please let me know if anything needs adjusting.','Best,\nStudio Kyma'].join('\n\n');
+      if(message!==previous) draft.value=previous=message;
+    }
+    panels.forEach((panel,i)=>panel.hidden=i!==index);
+    studio.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+    if(!studio.open) studio.showModal();
+    studio.querySelector<HTMLButtonElement>('[data-step="'+index+'"]')?.focus();
+  }
+  document.querySelectorAll<HTMLElement>('[data-open],[data-step],[data-next]').forEach(button=>{
+    button.addEventListener('click',()=>showStep(Number(button.dataset.open??button.dataset.step??button.dataset.next)));
+  });
+  studio.querySelector('.close')!.addEventListener('click',()=>studio.close());
+  studio.addEventListener('close',()=>audio.pause());
+  studio.querySelector('[data-copy]')!.addEventListener('click',async()=>{
+    try { await navigator.clipboard.writeText(draft.value); status.textContent=english?'Copied':'Αντιγράφηκε'; }
+    catch { draft.select(); status.textContent=english?'Copy the selected text manually':'Αντιγράψτε το επιλεγμένο κείμενο'; }
+  });
+  const diagram=studio.parentElement!;
+  const motion=matchMedia('(prefers-reduced-motion: no-preference) and (pointer:fine)');
+  diagram.addEventListener('pointermove',e=>{
+    if(!motion.matches || studio.open)return;
+    const rect=diagram.getBoundingClientRect();
+    diagram.style.background='radial-gradient(circle at '+(e.clientX-rect.left)+'px '+(e.clientY-rect.top)+'px,#558cff24,transparent 28%)';
+  });
+  diagram.addEventListener('pointerleave',()=>diagram.style.background='');
+</script>
+<style>
+  button { cursor:pointer; }
+  .hot { position:absolute; transform:translate(-50%,-50%); width:44px;height:44px;border:0;background:transparent;color:#fff;font:13px var(--f-mono);isolation:isolate; }
+  .hot::before { content:'';position:absolute;inset:8px;z-index:-1;background:#18305a;border:1px solid #93bcff;border-radius:50%;box-shadow:0 0 16px #588fff66; }
+  .hot:hover::before,.hot:focus-visible::before {background:#315ab0;}
+  [data-open="0"] {left:16%;top:68%} [data-open="1"] {left:46%;top:41%} [data-open="2"] {left:72%;top:15%}
+  dialog {margin:auto;background:var(--paper-2);color:var(--ink);border:1px solid #4e586b;width:min(92vw,570px);padding:clamp(16px,4vw,32px);max-height:90dvh;}
+  dialog::backdrop {background:#060914cc;backdrop-filter:blur(7px)}
+  header,nav {display:flex;align-items:center;justify-content:space-between;}
+  h2 {font:520 1.5rem var(--f-ui);letter-spacing:-.03em}
+  p,label {font: .9rem/1.5 var(--f-ui); color:var(--ink-2);display:block;margin-top:12px}
+  nav {margin:20px 0; border-bottom:1px solid var(--rule);}
+  nav button,.close {border:0;background:none;color:var(--ink-2);padding:8px 3px;min-height:44px;font-size:.88rem;}
+  .close {font-size:26px;width:44px}
+  [aria-pressed=true] {color:var(--teal);box-shadow:inset 0 -2px var(--teal)}
+  .mono {color:var(--teal);font-size:.8rem}
+  blockquote,h3 {margin:18px 0;font:500 1.35rem/1.4 var(--f-ui)}
+  audio,input,textarea {width:100%;display:block;margin:6px 0 16px}
+  input,textarea {border:1px solid #606b7c;background:#131518;color:white;font:1rem/1.4 var(--f-ui);padding:10px;}
+  @media(prefers-reduced-motion:no-preference){[data-panel]:not([hidden]){animation:enter .35s var(--ease)}@keyframes enter{from{opacity:0;translate:0 8px}}}
+</style>
