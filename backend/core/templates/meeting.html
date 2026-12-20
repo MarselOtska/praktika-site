@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% block content %}<p><a href="{% url 'team' m.team_id %}">← Meetings</a></p><h1>{{m.title}}</h1>
+<small>{{m.state}} · Expires {{m.expires}}</small>
+{% if m.state == 'ready' %}<article><h2>Key excerpts</h2><p>Check names, dates and wording against the original before sharing. Speech recognition can make mistakes.</p>
+{% if summary %}<label>Editable follow-up · changes stay in this tab<textarea rows="8">{{summary}}</textarea></label>{% else %}No reliable highlights selected. Review the transcript below.{% endif %}</article><article><h2>Transcript</h2><pre>{{transcript}}</pre></article>
+{% elif m.state == 'failed' %}<p>Processing failed. Check the recording format and duration or contact your administrator.</p>
+{% else %}<p><a href="">Refresh processing status</a></p>{% endif %}
+<form method="post">{% csrf_token %}<label><input type="checkbox" required name="delete"> Remove this meeting and its results for everyone</label><button class="danger">Delete meeting</button></form>{% endblock %}

@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<h1>Your workspaces</h1>{% for t in teams %}<article><a href="{% url 'team' t.pk %}">{{t.name}}</a> · {{t.plan}}</article>{% empty %}No memberships yet.{% endfor %}{% if user.is_staff %}<p><a href="/admin/">Manage accounts and teams</a></p>{% endif %}{% endblock %}
