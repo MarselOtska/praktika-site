@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block content %}<h1>{{team.name}}</h1>
+<div class="row">{% for p in providers %}<form method="post" action="{% url 'connect' team.pk p %}">{% csrf_token %}<button>Import from {{p|title}}</button></form>{% endfor %}
+{% if billing %}<form method="post" action="{% url 'checkout' team.pk %}">{% csrf_token %}<button>{% if team.customer %}Manage billing{% else %}Review subscription{% endif %}</button></form>{% endif %}</div>
+<article><h2>New recording</h2><form method="post" enctype="multipart/form-data">{% csrf_token %}
+<label>Meeting title<input name="title" required maxlength="150" list="events"></label>
+<datalist id="events">{% for title,date in events %}<option value="{{title}}">{{date}}</option>{% endfor %}</datalist>
+{% if events != None %}<small>{{events|length}} calendar entries nearby. Choose a title from the suggestions.</small>{% endif %}
+<label>Language <select name="language"><option value="el">Ελληνικά</option><option value="en">English</option><option value="auto">Detect</option></select></label>
+<label>Audio · 15 minutes, 50 MiB maximum<input type="file" name="audio" accept="audio/*" required></label>
+<small>All workspace members can read and delete results. Audio is removed after processing. Results expire after seven days.</small>
+<label><input required name="permission" type="checkbox"> I have permission to process and share this recording.</label><button>Transcribe and summarize</button></form></article>
+<h2>Meetings</h2>{% for m in meetings %}<article class="row"><a href="{% url 'meeting' m.pk %}">{{m.title}}</a><small>{{m.state}} · {{m.created}}</small></article>{% empty %}No recordings yet.{% endfor %}{% endblock %}
